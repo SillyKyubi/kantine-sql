@@ -1,0 +1,42 @@
+<!-- Meny -->
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="meny">
+    {% for dag, retter in meny.items() %}
+    <section class="dag">
+        <h1>{{ dag }}</h1>
+        <h2>
+            {% for mat in retter %}{{ mat.navn }}<span class="item-pris">{{ mat.pris }},-</span>{% if not loop.last %} &amp; {% endif %}{% endfor %}
+        </h2>
+
+        <div class="boxes">
+            {% for mat in retter %}
+            <img class="item-image {{ 'mat1' if loop.first else 'mat2' }}"
+                 src="/static/img/{{ mat.image }}"
+                 alt="Du mangler {{ mat.navn }} pls fiks NÅÅÅ ELLER SÅ BLIR DET DENG"
+                 title="{{ mat.navn }} - {{ mat.pris }},-">
+            {% endfor %}
+        </div>
+    </section>
+    {% endfor %}
+</div>
+
+{% endblock %}
+
+<!--
+Vis ukens meny (mandag–fredag)
+• For hver dag: skriv inn minst én varmrett og en kort beskrivelse
+• Du kan bruke for-løkker for å vise menyen hvis du vil — for eksempel sende inn en
+liste med retter fra Flask
+
+
+<div class="vare">
+            <img src="{{ url_for('static', filename='bilder/' + vare.bilde) }}"
+                 alt="{{ vare.navn }}">
+            <p class="vare-navn">{{ vare.navn }}</p>
+            <p class="vare-pris">{{ vare.pris }} kr</p>
+        </div>
+
+-->

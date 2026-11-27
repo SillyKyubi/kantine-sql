@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu&display=swap" rel="stylesheet">  
+</head>
+
+<body class="{% block bodyclass %}{% endblock %}">
+
+<header class="topheader">
+
+
+    <nav class="Navbar">
+        <a href="/">Hjemmeside</a>
+        <a href="/meny">Menyen vår</a>
+        <a href="/varer">Varene vi har</a>
+        <a href="/kontakt">Kontakt Oss</a>
+        <a href="/register">Register her</a>
+   </nav>
+</header>
+<!--
+
+noe
+-->
+<main>
+{% block content %} {% endblock %}
+</main>
+
+
+
+<footer class="Footer"> 
+    <p> ︲ Åpningstider: 09:15-14:00 ︲</p>
+    <p> 2023 - 2027 skolekantina</p>
+</footer>
+
+</body>
+</html>
