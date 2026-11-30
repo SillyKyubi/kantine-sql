@@ -1,10 +1,8 @@
-{% extends base.html %}{% Block content %}
+{% extends base.html %}
 
-
-{% block title %} Register {% endblock%}
+{% block bodyclass %}Register{% endblock %}
 
 {% block content %}
-
 <form method="POST">
     <label for="navn">Navn</label>
         <input name="navn" type="text" required="true">
@@ -15,12 +13,9 @@
     <label for="passord">Passord</label>
         <input name="passord" type="text" required="true">
 
-    <label for="adresse">Adresse</label>
-        <input name= "passord" type="text" required="false">
 
     <label for="submit">Submit</label>
         <button name="submit">Submit</button>
     
 </form>
-
 {% endblock %}

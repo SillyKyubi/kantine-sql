@@ -31,9 +31,6 @@ def varer():
 def kontakter():
     return render_template('kontakt.html')
 
-@app.route("/login")
-def login():
-    return render_template('login.html')
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -41,19 +38,18 @@ def register():
         navn = request.form["navn"]
         brukernavn = request.form["brukernavn"]
         passord = request.form["passord"]
-        adresse = request.form["adresse"]
 
         conn = get_conn()
         cur = conn.cursor()
         cur.execute(
-            "INSERT INTO brukere (navn, brukernavn, passord, adresse) VALUES (%s, %s, %s, %s)",
-            (navn, brukernavn, passord, adresse)
+            "INSERT INTO brukere (navn, brukernavn, passord) VALUES (%s, %s, %s)",
+            (navn, brukernavn, passord)
         )
         conn.commit()
         cur.close()
         conn.close()
+
         return redirect("/login")
-    
     return render_template("register.html")
 
 
