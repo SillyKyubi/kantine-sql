@@ -13,6 +13,7 @@ def get_conn():
         password="C9Shark1Lover124_",
         database="login"
     )
+    #test
 
 # routes??? idk..
 @app.route('/')
@@ -52,6 +53,29 @@ def register():
         return redirect("/login")
     return render_template("register.html")
 
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    feil = None
+    if request.method == "POST":
+        brukernavn = request.form["brukernavn"]
+        passord = request.form["passord"]
+
+        conn = get_conn()
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT navn FROM brukere WHERE brukernavn=%s AND passord=%s",
+            (brukernavn, passord)
+        )
+        user = cur.fetchone()
+        cur.close()
+        conn.close()
+
+        if user:
+            return f"Hei {user[0]}!"
+        else:
+            feil = "Feil brukernavn eller passord"
+
+    return render_template("login.html", feil=feil)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5005)
